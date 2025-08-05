@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student ID Card Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eef2f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #222;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    hr {
+      margin: 40px 0;
+      border: none;
+      height: 1px;
+      background-color: #ccc;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .id-card {
+      width: 280px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      border: 4px solid #007bff;
+      position: relative;
+    }
+
+    .id-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .id-card-header {
+      background-color: #007bff;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .id-photo {
+      text-align: center;
+      padding: 15px 0;
+      background-color: #f7f9fb;
+    }
+
+    .id-photo img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 60px;
+      border: 3px solid #007bff;
+    }
+
+    .id-info {
+      padding: 15px;
+      text-align: center;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .id-info strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 17px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎓 Student ID Card Generator</h1>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div style="text-align:center;">
+      <button type="submit">Generate ID Card</button>
+    </div>
+  </form>
+
+  <hr>
+
+  <h2>🪪 All Student ID Cards</h2>
+
+  <div class="cards-container">
+    {% for student in students %}
+      <div class="id-card">
+        <div class="id-card-header">
+          VETRI SCHOOL
+        </div>
+        <div class="id-photo">
+          <img src="{{ student.photo.url }}" alt="Student Photo">
+        </div>
+        <div class="id-info">
+          <strong>{{ student.name }}</strong>
+          Class: {{ student.student_class }}<br>
+          Section: {{ student.section }}<br>
+          ID: {{ student.student_id }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>
